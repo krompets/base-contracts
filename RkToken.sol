@@ -2,11 +2,11 @@
 pragma solidity ^0.8.24;
 
 /// @title Simple fixed-supply ERC20 token
-/// @notice Deployed via Remix, full supply minted to deployer
-contract MyToken {
+/// @notice Deploy on Base; full supply (5 RK) is minted to the deployer
+contract RKToken {
     string public constant name = "RK";
     string public constant symbol = "RK";
-    uint8 public constant decimals = 18;
+    uint8  public constant decimals = 18;
 
     uint256 private _totalSupply;
     mapping(address => uint256) public balanceOf;
@@ -16,7 +16,7 @@ contract MyToken {
     event Approval(address indexed owner, address indexed spender, uint256 value);
 
     constructor() {
-        uint256 amount = 5 * (10 ** uint256(decimals)); // total supply = 5 tokens (in wei)
+        uint256 amount = 5 * (10 ** uint256(decimals)); // 5 RK with 18 decimals
         _mint(msg.sender, amount); // mint full supply to deployer
     }
 
@@ -52,12 +52,12 @@ contract MyToken {
         require(bal >= value, "Insufficient balance");
         unchecked {
             balanceOf[from] = bal - value;
-            balanceOf[to] += value;
+            balanceOf[to]   += value;
         }
         emit Transfer(from, to, value);
     }
 
-    // Internal mint function used in constructor
+    // Internal mint used in constructor
     function _mint(address to, uint256 value) internal {
         require(to != address(0), "Mint to zero address");
         _totalSupply += value;
